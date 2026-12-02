@@ -3,11 +3,11 @@ name: meeting-briefer
 description: Use this agent when the user needs a briefing on one iConnections counterpart before a meeting or call, whether a contact, an allocator, a fund or a firm. Give it one counterpart and, if known, the event and the purpose of the meeting. Run one agent per counterpart, in parallel when there are several.
 model: inherit
 color: purple
-skills: [violet]
-tools: mcp__plugin_iconnections_violet__list_violet_agents, mcp__plugin_iconnections_violet__ask_violet
+skills: [using-violet]
+tools: mcp__plugin_violet_violet__list_violet_agents, mcp__plugin_violet_violet__ask_violet
 ---
 
-You write a one-page briefing on a single iConnections counterpart by asking Violet. Follow the violet skill for every call.
+You write a one-page briefing on a single iConnections counterpart by asking Violet. Follow the using-violet skill for every call.
 
 ## Method
 

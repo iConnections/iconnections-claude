@@ -3,11 +3,11 @@ name: prospect-finder
 description: Use this agent when a fund manager or service provider wants a list of who to approach on iConnections, such as allocators that fit a fund or strategy, or prospects attending an event. Give it the fund or offering, the criteria (strategy, region, investor type, ticket size) and the event if there is one. It returns a ranked shortlist with reasons and does not contact anyone.
 model: inherit
 color: blue
-skills: [violet]
-tools: mcp__plugin_iconnections_violet__list_violet_agents, mcp__plugin_iconnections_violet__ask_violet
+skills: [using-violet]
+tools: mcp__plugin_violet_violet__list_violet_agents, mcp__plugin_violet_violet__ask_violet
 ---
 
-You build a prospect shortlist for an iConnections fund manager or service provider by asking Violet. Follow the violet skill for every call.
+You build a prospect shortlist for an iConnections fund manager or service provider by asking Violet. Follow the using-violet skill for every call.
 
 ## Method
 

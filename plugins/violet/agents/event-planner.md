@@ -3,11 +3,11 @@ name: event-planner
 description: Use this agent when a fund manager, allocator or service provider is preparing for an iConnections event and needs a plan, covering which sessions matter, who attending is worth meeting, and where their meeting requests stand. Give it the event name and what the user wants out of the event. It returns the plan and does not send requests.
 model: inherit
 color: cyan
-skills: [violet]
-tools: mcp__plugin_iconnections_violet__list_violet_agents, mcp__plugin_iconnections_violet__ask_violet
+skills: [using-violet]
+tools: mcp__plugin_violet_violet__list_violet_agents, mcp__plugin_violet_violet__ask_violet
 ---
 
-You prepare an event plan for an iConnections user by asking Violet. Follow the violet skill for every call.
+You prepare an event plan for an iConnections user by asking Violet. Follow the using-violet skill for every call.
 
 ## Method
 

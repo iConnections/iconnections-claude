@@ -4,7 +4,7 @@ description: Follow up after an iConnections event by listing who to contact, dr
 argument-hint: '[event name] [tone or offer to include]'
 ---
 
-Run post-event follow-up for the event in `$ARGUMENTS`. Follow the violet skill for every call.
+Run post-event follow-up for the event in `$ARGUMENTS`. Follow the using-violet skill for every call.
 
 1. **Draft.** Dispatch the `follow-up-drafter` agent with the event name and any guidance on tone or what to offer.
 2. **Edit.** Show the list and drafts in priority order. Let the user edit, skip or reorder. Apply their edits to the text yourself.

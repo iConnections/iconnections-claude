@@ -4,7 +4,7 @@ description: Prepare the user for an upcoming iConnections event with the sessio
 argument-hint: '[event name] [what you want from the event]'
 ---
 
-Prepare the user for the event in `$ARGUMENTS`. Follow the violet skill for every call.
+Prepare the user for the event in `$ARGUMENTS`. Follow the using-violet skill for every call.
 
 1. **Plan.** Dispatch the `event-planner` agent with the event name and the user's goal. If it returns several candidate events, ask the user which one and dispatch again.
 2. **Review.** Show the plan. Ask which of the "worth requesting" people the user wants to pursue and which confirmed meetings they want briefings for.
