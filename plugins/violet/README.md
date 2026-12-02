@@ -39,4 +39,4 @@ Meeting requests, messages, pipeline changes and profile edits each stop for you
 
 ## Privacy
 
-Requests go to Violet at `violet-mcp.iconnections.io` under your sign-in and are handled under the [iConnections Privacy Policy](https://iconnections.io/legal/privacy-policy/).
+Requests go to Violet at `violet.iconnections.io` under your sign-in and are handled under the [iConnections Privacy Policy](https://iconnections.io/legal/privacy-policy/).
