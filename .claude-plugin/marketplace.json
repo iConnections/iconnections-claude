@@ -1,0 +1,14 @@
+{
+  "name": "iconnections-claude",
+  "description": "iConnections plugins for Claude.",
+  "owner": {
+    "name": "iConnections"
+  },
+  "plugins": [
+    {
+      "name": "iconnections",
+      "source": "./plugins/iconnections",
+      "description": "Violet, the iConnections assistant, in Claude: event prep, follow-up, target lists and profile upkeep for fund managers, allocators and service providers."
+    }
+  ]
+}
