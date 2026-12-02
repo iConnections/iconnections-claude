@@ -1,11 +1,9 @@
 {
   "name": "violet",
   "displayName": "Violet from iConnections",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Violet, the iConnections assistant, in Claude: event prep, follow-up, target lists and profile upkeep for fund managers, allocators and service providers.",
   "author": { "name": "iConnections", "url": "https://iconnections.io/" },
   "homepage": "https://iconnections.io/",
-  "privacyPolicyUrl": "https://iconnections.io/legal/privacy-policy/",
-  "icon": "./.claude-plugin/icon.png",
   "keywords": ["violet", "iconnections", "capital-introduction", "allocators", "fund-managers", "events"]
 }
