@@ -10,7 +10,7 @@ Violet answers as you, with your access. Nothing is sent or changed on iConnecti
 
 ```
 /plugin marketplace add iConnections/iconnections-claude
-/plugin install violet@iconnections-claude
+/plugin install violet@iConnections
 ```
 
 Then run `/mcp`, choose the Violet server (`plugin:violet:violet`) and sign in with your iConnections account. Your account must be enabled for Violet in Claude; contact your iConnections representative if sign-in succeeds but Violet reports no access.
