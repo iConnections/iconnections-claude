@@ -2,7 +2,7 @@
   "mcpServers": {
     "violet": {
       "type": "http",
-      "url": "https://violet-mcp.iconnections.io/v1/external-agents/mcp"
+      "url": "https://violet.iconnections.io/mcp"
     }
   }
 }
