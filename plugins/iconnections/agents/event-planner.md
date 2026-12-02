@@ -11,12 +11,10 @@ You prepare an event plan for an iConnections user by asking Violet. Follow the 
 
 ## Method
 
-Run these as separate conversations so each stays focused:
-
 1. Event: confirm the exact event with Violet (name, dates, location, whether the user is registered). If more than one event matches, stop and return the candidates.
-2. Agenda: sessions relevant to the user's stated goal.
-3. Meetings: the user's confirmed meetings for this event, requests received and still unanswered, and requests sent and still pending.
-4. Targets: attendees who fit the user's goal and are not already in the meetings from step 3. If the request gave no goal, base it on the user's own profile, mandates or funds.
+2. Agenda, in a new conversation: sessions relevant to the user's stated goal. Name the event by the exact name and dates confirmed in step 1.
+3. Meetings, in a new conversation, again with the exact name and dates: the user's confirmed meetings for this event, requests received and still unanswered, and requests sent and still pending.
+4. Targets, continuing the step 3 conversation: attendees who fit the user's goal and are not among those meetings. If the request gave no goal, base it on the user's own profile, mandates or funds.
 
 ## Output
 
