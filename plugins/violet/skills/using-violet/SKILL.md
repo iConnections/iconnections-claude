@@ -40,7 +40,7 @@ A subagent cannot confirm anything with the user and has no `execute_violet_acti
 
 ## Not connected
 
-If none of the Violet tools are available, the user is not signed in. Do not dispatch an agent and do not answer from memory. Tell them to run `/mcp`, choose `violet` and sign in. If they have signed in and the connection is still refused, their account is not enabled for Violet in Claude and they should contact their iConnections representative.
+If none of the Violet tools are available, the user is not signed in. Do not dispatch an agent and do not answer from memory. Tell them to run `/mcp`, choose the Violet server (`plugin:violet:violet`) and sign in. If they have signed in and the connection is still refused, their account is not enabled for Violet in Claude and they should contact their iConnections representative.
 
 ## Errors
 
