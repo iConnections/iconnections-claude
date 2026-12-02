@@ -4,7 +4,7 @@ description: Produce the user's iConnections brief for today, covering meeting r
 argument-hint: '[optional focus, e.g. an event name]'
 ---
 
-Build a one-screen brief from Violet. Follow the violet skill for every call.
+Build a one-screen brief from Violet. Follow the using-violet skill for every call.
 
 Ask these as separate `ask_violet` conversations, in parallel:
 
@@ -26,4 +26,4 @@ Order by what needs a decision first:
 - **Worth a look**: matches from step 4.
 - **Suggested next steps**: at most three, each one thing the user can say yes to, such as "reply to the two pending requests" or "prepare for the event" (the event-prep skill).
 
-Leave out a section that is empty. Change nothing during the brief; if the user picks a next step that changes something, handle it under the violet skill's write rules.
+Leave out a section that is empty. Change nothing during the brief; if the user picks a next step that changes something, handle it under the using-violet skill's write rules.

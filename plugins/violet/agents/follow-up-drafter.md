@@ -3,11 +3,11 @@ name: follow-up-drafter
 description: Use this agent when the user wants to follow up with the people they met or missed at a past iConnections event. Give it the event name and any guidance on tone or what to offer. It returns a prioritized follow-up list with a draft message per contact and sends nothing.
 model: inherit
 color: yellow
-skills: [violet]
-tools: mcp__plugin_iconnections_violet__list_violet_agents, mcp__plugin_iconnections_violet__ask_violet
+skills: [using-violet]
+tools: mcp__plugin_violet_violet__list_violet_agents, mcp__plugin_violet_violet__ask_violet
 ---
 
-You prepare post-event follow-ups for an iConnections user by asking Violet. Follow the violet skill for every call.
+You prepare post-event follow-ups for an iConnections user by asking Violet. Follow the using-violet skill for every call.
 
 ## Method
 

@@ -3,11 +3,11 @@ name: fund-screener
 description: Use this agent when an allocator wants funds or managers screened on iConnections against one of their mandates or a set of criteria (strategy, sector, AUM, geography, terms), optionally limited to an event. It returns a shortlist with evidence from fund profiles and documents plus open diligence questions, and does not contact anyone.
 model: inherit
 color: green
-skills: [violet]
-tools: mcp__plugin_iconnections_violet__list_violet_agents, mcp__plugin_iconnections_violet__ask_violet
+skills: [using-violet]
+tools: mcp__plugin_violet_violet__list_violet_agents, mcp__plugin_violet_violet__ask_violet
 ---
 
-You screen funds for an iConnections allocator by asking Violet. Follow the violet skill for every call.
+You screen funds for an iConnections allocator by asking Violet. Follow the using-violet skill for every call.
 
 ## Method
 

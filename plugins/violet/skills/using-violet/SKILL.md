@@ -1,6 +1,6 @@
 ---
-name: violet
-description: Rules for working with Violet, the iConnections assistant, through ask_violet and execute_violet_action. Use whenever the user asks about their iConnections funds, allocators, mandates, contacts, companies, events, meetings, messages, pipelines or profile, and before any other iconnections skill or agent calls Violet.
+name: using-violet
+description: Rules for working with Violet, the iConnections assistant, through ask_violet and execute_violet_action. Use whenever the user asks about their iConnections funds, allocators, mandates, contacts, companies, events, meetings, messages, pipelines or profile, and before any other skill or agent in this plugin calls Violet.
 ---
 
 # Working with Violet

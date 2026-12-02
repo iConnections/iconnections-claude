@@ -4,7 +4,7 @@ description: Build a ranked target list on iConnections, either allocators and p
 argument-hint: '[criteria, fund or mandate] [optional event]'
 ---
 
-Build a target list from `$ARGUMENTS`. Follow the violet skill for every call.
+Build a target list from `$ARGUMENTS`. Follow the using-violet skill for every call.
 
 1. **Route.** If you do not know the user's type, ask Violet.
    - Allocator: dispatch the `fund-screener` agent with the mandate or criteria.

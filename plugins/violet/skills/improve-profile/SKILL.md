@@ -4,7 +4,7 @@ description: Review and improve the user's iConnections profile, whether a fund 
 argument-hint: '[which profile or fund, and what to change]'
 ---
 
-Work through the profile in `$ARGUMENTS` with Violet in a single conversation. Follow the violet skill for every call.
+Work through the profile in `$ARGUMENTS` with Violet in a single conversation. Follow the using-violet skill for every call.
 
 1. **Scope.** Ask Violet which profiles the user can edit: their contact profile, their investment preferences, their company, and which funds. If more than one could be meant, ask the user which.
 2. **Review.** Ask Violet for the current profile and what is missing, outdated or weak. Present it as a short list of gaps, most valuable first.
