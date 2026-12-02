@@ -1,0 +1,16 @@
+name: iconnections-claude
+id: ari:cloud:compass:d4d18848-5c12-429d-a2b3-0b7ba5c5d9b7:component/40b4e838-d0fe-453d-ac57-fc67c9020ed0/ad002254-b6b9-4c36-819c-07deb94862d5
+description: A repository for iconnections-claude
+configVersion: 1
+typeId: SERVICE
+fields:
+  tier: 4
+links:
+  - name: null
+    type: REPOSITORY
+    url: https://github.com/iConnections/iconnections-claude
+relationships:
+  DEPENDS_ON: []
+labels:
+  - source:github
+customFields: null
