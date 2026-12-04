@@ -18,7 +18,24 @@ AGENT_KEYS = {"name", "description", "model", "color", "skills", "tools"}
 AGENT_LIKE = re.compile(r"-(matcher|writer|drafter|grader|reviewer|questioner|briefer|planner|auditor|finder|screener)$")
 FALLBACK = "If agents are not available"
 CONTRACT_PHRASES = ["investorPreferenceId", "theirs only", "200", "32 characters", "do not broaden",
-                    "args", "reject", "at most 5", "Drafts", "25–70 words", "30 minutes"]
+                    "args", "reject", "at most 5", "Drafts", "25–70 words", "30 minutes",
+                    "Never put the user's", "calls of 200", "35–90 words", "`NOT_FOUND` error code",
+                    "Never guess an email address"]
+# Content each agent's output must carry for the skills that consume it.
+AGENT_PHRASES = {
+    "lp-matcher": ["Possible matches", "contactId", "dateAdded", "email"],
+    "fund-matcher": ["Excluded", "Possible matches"],
+    "request-writer": ["Subject", "[first name]"],
+    "pipeline-auditor": ["exactly one pipeline"],
+}
+SKILL_PHRASES = {
+    "triage": ["confirmed meetings", "**meet:**", "**hold:**", "**pass:**"],
+    "event-outreach": ["sender's name and role"],
+    "roadshow": ["sender's name and role"],
+    "plan-my-day": ["15 minutes"],
+}
+SKILL_FORBIDDEN = {"fund-shortlist": ["reply-drafter"]}
+README_FORBIDDEN = ["Follow-ups and cancellations"]
 
 
 def parse(path):
@@ -109,9 +126,32 @@ def check_agent_refs():
 
 
 def check_fallback():
-    return [f"{name}: dispatches agents but has no '{FALLBACK}' line"
-            for name, (_, body) in skills().items()
-            if name != "using-violet" and referenced_agents(body) and FALLBACK not in body]
+    """Each skill that dispatches agents says what to do without them, and where each agent's method lives."""
+    errors = []
+    for name, (_, body) in skills().items():
+        refs = referenced_agents(body)
+        if name == "using-violet" or not refs:
+            continue
+        if FALLBACK not in body:
+            errors.append(f"{name}: no '{FALLBACK}' line")
+        if missing := sorted(a for a in refs if f"${{CLAUDE_PLUGIN_ROOT}}/agents/{a}.md" not in body):
+            errors.append(f"{name}: fallback does not point to {missing}")
+    return errors
+
+
+def check_content():
+    errors = []
+    agent_bodies = {stem: body for stem, (_, body) in agents().items()}
+    for stem, phrases in AGENT_PHRASES.items():
+        errors += [f"{stem}: missing {p!r}" for p in phrases if p not in agent_bodies.get(stem, "")]
+    skill_bodies = {name: body for name, (_, body) in skills().items()}
+    for name, phrases in SKILL_PHRASES.items():
+        errors += [f"{name}: missing {p!r}" for p in phrases if p not in skill_bodies.get(name, "")]
+    for name, phrases in SKILL_FORBIDDEN.items():
+        errors += [f"{name}: must not contain {p!r}" for p in phrases if p in skill_bodies.get(name, "")]
+    readme = (PLUGIN / "README.md").read_text()
+    errors += [f"README: must not contain {p!r}" for p in README_FORBIDDEN if p in readme]
+    return errors
 
 
 def check_contract():
@@ -137,7 +177,7 @@ def check_manifest():
 
 
 CHECKS = [check_inventory, check_agent_frontmatter, check_agents_read_only, check_skill_frontmatter,
-          check_agent_refs, check_fallback, check_contract, check_manifest]
+          check_agent_refs, check_fallback, check_content, check_contract, check_manifest]
 
 
 def main():

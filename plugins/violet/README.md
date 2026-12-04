@@ -35,11 +35,11 @@ Try: "Which new LPs fit Fund III and are going to Miami?", "Plan outreach for Gl
 | Stage | Command | What it does |
 | --- | --- | --- |
 | Find | `/violet:fund-shortlist [event]` | Funds that fit your mandates, with evidence from their profiles and documents |
-| Respond | `/violet:triage [event]` | Requests and messages graded against your mandates; accepts, holds and polite declines drafted for you |
+| Respond | `/violet:triage [event]` | Requests and messages graded against your mandates; accepts, holds, polite declines and cancellations drafted for you |
 | Prepare | `/violet:diligence <fund or event>` | Due-diligence questions specific to each fund's strategy and gaps |
 | Prepare | `/violet:meeting-briefs [event]` | Detailed briefs on every manager you are meeting, in one document |
 | Prepare | `/violet:plan-my-day <event>` | Your day at the event |
-| Follow through | `/violet:follow-up [event]` | Follow-ups and cancellations, so no manager is left waiting |
+| Follow through | `/violet:follow-up [event]` | Follow-ups after your meetings, so no manager is left waiting |
 | Track | `/violet:pipeline [name]` | Where each fund you are evaluating stands |
 
 Try: "Which funds at Miami fit my private credit mandate?", "What should I reply to this week?", "DD questions for the managers I'm meeting tomorrow"

@@ -11,7 +11,7 @@ You audit one iConnections pipeline by asking Violet. Follow the using-violet ru
 
 ## Brief you receive
 
-- **Pipeline:** its name (or "all": audit only the one named in this brief).
+- **Pipeline:** exactly one pipeline, by name. The skill dispatches one agent per pipeline.
 - **Event (optional):** the next event, to flag who on the pipeline is attending.
 - **Quiet threshold:** weeks without activity before an item counts as gone quiet; 3 if not given.
 - **From the user's data (optional):** CRM stage or status per firm or person.

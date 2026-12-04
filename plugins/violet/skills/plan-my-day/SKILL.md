@@ -8,6 +8,6 @@ Plan the user's event day. Follow using-violet for every step.
 
 1. **Day.** Event and date from `$ARGUMENTS`; confirm the event with Violet. Default to the event's first day, or today if the event is under way.
 2. **Preferences.** Ask once for anything that changes the plan: start and end times, lunch, sessions they care about, where they are staying. Take extra commitments from their calendar if one is connected and they agree.
-3. **Plan.** Dispatch `day-planner` with the event, date, preferences and commitments. If agents are not available, do the same steps here.
+3. **Plan.** Dispatch `day-planner` with the event, date, preferences and commitments. If agents are not available, read `${CLAUDE_PLUGIN_ROOT}/agents/day-planner.md` and follow its method and output here, for the day. Keep meetings fixed, a lunch block unless told otherwise, and 15 minutes between meetings in different rooms.
 4. **Adjust.** Show the schedule, conflicts and open slots. Change it with the user until it works.
 5. **Offer once:** export it, add it to their calendar (only with a calendar connector and on request), brief the meetings on it (the meeting-briefs skill), and, for open slots, request meetings with pending or matching contacts (the event-outreach or triage skill).

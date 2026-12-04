@@ -24,7 +24,9 @@ This plugin helps funds and allocators with capital introduction. Violet is the 
 Users bring their own data: a connected CRM (HubSpot, Salesforce, DealCloud, Affinity, anything), uploaded CSV, Excel or PDF, and meeting notes (pasted, a file, or a notes connector). Read it; never change it unless the user explicitly asks.
 
 - **Match** on email first, then on firm plus person name. A firm-only match is a firm-level match. Never merge two records on a fuzzy name without showing the user; list uncertain matches and ask.
-- **Emails are sparse in Violet.** Pipeline and search rows carry none; attendee and contact rows have one only where business cards were exchanged. Say whose address is missing.
+- **Exclude** automatically only on an email match or an exact firm-and-person match. Anything fuzzier is a possible match: show it and let the user decide. Always show what was excluded and why.
+- **Never put the user's CRM, file or notes content into `ask_violet`.** Ask Violet for iConnections rows, then apply exclusions and labels yourself. The one exception is lookalike seeds (known LPs to find similar ones): tell the user those names will be sent to Violet first.
+- **Emails are sparse in Violet.** Pipeline and search rows carry none; attendee and contact rows have one only where business cards were exchanged. Never guess an email address: take it from a Violet row or the user's own data, and list anyone without one instead of drafting to them.
 - **Label every row:** `new` (on iConnections, not in their data), `known` (in both), `conflict` (their data disagrees, e.g. marked passed, a different stage), `theirs only` (in their data, not found on iConnections).
 - **Pass, don't hand over.** When dispatching an agent, put the relevant extract in its brief (e.g. "exclude firms the CRM marks as passed; flag active prospects"). Agents never read CRMs or files.
 - **Output** a table in chat; a CSV or Excel file when asked.
@@ -34,7 +36,7 @@ Users bring their own data: a connected CRM (HubSpot, Salesforce, DealCloud, Aff
 Relationships the user wants to track live in iConnections pipelines. The plugin keeps no list of its own and writes no tracking into the CRM unless asked.
 
 - At the end of a skill that produced relationships the user acted on or chose, offer once to add them to a pipeline: one that already fits by name, or a new one with a proposed name of at most 32 characters (e.g. "Miami 2027 outreach"). Show the exact list; one yes covers it.
-- Up to 200 items per call. Funds go by `fundId`, allocators by `investorPreferenceId`, people by `contactId`. An allocator row without `investorPreferenceId` cannot be added, and `theirs only` rows cannot be added: list both as not added.
+- Up to 200 items per call; for more, split into calls of 200, each shown and approved. Funds go by `fundId`, allocators by `investorPreferenceId`, people by `contactId`. An allocator row without `investorPreferenceId` cannot be added, and `theirs only` rows cannot be added: list both as not added.
 - Check whether each item is already on that pipeline and skip duplicates.
 - Added items land in the board's default column. No tool moves items between columns or sets follow-up dates: suggest moves and link the board (`platform_link`).
 
@@ -68,6 +70,8 @@ For every draft, by you or an agent:
 - State relevance conditionally unless there is evidence ("if private credit is in focus for you…"). No "your mandate" claims without a source.
 - No filler: never "compelling investment opportunity", "long-term capital appreciation" or "unique opportunity".
 - **Event meeting requests:** 25–70 words, ask for 30 minutes, no dates, times or slots (the platform schedules), no em dashes, no exclamation points.
+- **Roadshow and intro notes:** 35–90 words, one clear ask, at most two proof points.
+- **Email drafts:** a subject, a greeting with [first name], and the sender's sign-off. Platform requests and messages get no greeting; the platform adds it.
 - **Follow-ups:** shorter than the first note, one new point, never guilt-trip.
 - **Declines and cancellations:** polite and brief; give a reason only if the user does.
 - Leave a bracketed placeholder, like [proposed time], for anything unknown.
@@ -82,10 +86,10 @@ An agent only reads. It cannot ask the user anything and never calls `execute_vi
 
 ## Not connected
 
-If the Violet tools are missing, or calls fail with a connection error or "not found" for the server, say Violet is unreachable right now. Tell the user to run `/mcp`, choose the Violet server (`plugin:violet:violet`) and sign in, or to try again later. Never answer from memory and never dispatch agents without Violet. If they have signed in and are still refused, their account is not enabled for Violet in Claude; they should contact their iConnections representative.
+If the Violet tools are missing, or calls fail with a connection error or an HTTP 404 from the Violet host, say Violet is unreachable right now. Tell the user to run `/mcp`, choose the Violet server (`plugin:violet:violet`) and sign in, or to try again later. Never answer from memory and never dispatch agents without Violet. If they have signed in and are still refused, their account is not enabled for Violet in Claude; they should contact their iConnections representative.
 
 ## Errors
 
 - `FORBIDDEN` from `ask_violet` with an `agentId`: that agent is not available to this user. Retry once without `agentId`; otherwise report Violet's message.
 - `FORBIDDEN` from `execute_violet_action`: treat as no write access.
-- `NOT_FOUND` on a `conversationId`: it was not started here. Start a new conversation.
+- The `NOT_FOUND` error code from `ask_violet` on a `conversationId`: it was not started here. Start a new conversation (this is not the host being down).

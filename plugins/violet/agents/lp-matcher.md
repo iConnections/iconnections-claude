@@ -22,13 +22,14 @@ You find allocators a fund should meet, by asking Violet. Follow the using-viole
 2. Ask Violet for allocators in scope whose mandates fit those funds. Ask for the table, and name the filters: event, `dateAdded`, `lastProfileUpdate`, country / state / region, strategy, sector, investor type, ticket size. One query per fund when the funds differ.
 3. In the same conversation, ask which of them already have a meeting or a pending request with the user, and which are on the user's pipelines.
 4. Keep one person per firm: the one whose role and mandate fit best.
-5. Drop firms the brief excludes and firms with an existing meeting or request. Rank the rest by fit to the fund's strategy, size and geography.
+5. Apply the brief's exclusions yourself, never by sending them to Violet: drop a firm only on an email match or an exact firm-and-person match. Anything fuzzier goes to **Possible matches**. Also drop firms with an existing meeting or request. Rank the rest by fit to the fund's strategy, size and geography.
 6. If the result is empty or truncated, say so and name the narrower filter you would use next. Do not loosen criteria on your own.
 
 ## Return
 
 - **Criteria applied:** filters actually used and the total Violet reported.
-- **Matches:** table, best first, at most 25 — allocator (linked), firm (linked), type, location, fit reasons (one line), evidence (what in their mandate or profile supports it), `investorPreferenceId` if Violet gave one, already on a pipeline (which), label from the user's data.
-- **Excluded:** count and why (existing meeting, user's data says passed, duplicate firm).
+- **Matches:** table, best first, at most 25 — allocator (linked), firm (linked), type, location, fit reasons (one line), evidence (what in their mandate or profile supports it), new since (`dateAdded` or `lastProfileUpdate`, when in scope), email (only if Violet gave one), `contactId`, `investorPreferenceId` (if Violet gave one), already on a pipeline (which), label from the user's data.
+- **Excluded:** table — allocator, firm, the record in the user's data it matched (or the existing meeting), reason.
+- **Possible matches:** allocators that may be the same as a record in the user's data but did not match exactly — allocator, firm, the record, why it might match. The skill asks the user.
 - **Gaps:** filters Violet could not apply, anything it declined to show.
 - **Pending actions:** only if Violet returned one.

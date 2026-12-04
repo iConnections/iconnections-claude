@@ -8,6 +8,6 @@ Put every briefing the user needs in one place. Follow using-violet for every st
 
 1. **Meetings.** From `$ARGUMENTS`: an event, a date, or named people. Ask Violet for the user's confirmed meetings in that scope: time, counterpart, firm, fund, location. If none, say so and offer to brief named people instead.
 2. **Their data.** If the user has a CRM, notes or files about these counterparts, take the relevant history for each.
-3. **Brief.** Dispatch one `meeting-briefer` per meeting with the counterpart, the user's side (fund or allocator), the event, the purpose and the history, at most 5 at a time. If agents are not available, do the same steps here one meeting at a time.
+3. **Brief.** Dispatch one `meeting-briefer` per meeting with the counterpart, the user's side (fund or allocator), the event, the purpose and the history, at most 5 at a time. If agents are not available, read `${CLAUDE_PLUGIN_ROOT}/agents/meeting-briefer.md` and follow its method and output here, one meeting at a time.
 4. **Collect.** Put the briefs into one document, in meeting order, each headed by time, place and counterpart, with a contents list at the top.
 5. **Offer once:** save the document as a file (or to their connected drive), plan the day around these meetings (the plan-my-day skill), and add anyone not on a pipeline to one.
