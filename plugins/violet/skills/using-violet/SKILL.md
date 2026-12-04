@@ -1,49 +1,95 @@
 ---
 name: using-violet
-description: Rules for working with Violet, the iConnections assistant, through ask_violet and execute_violet_action. Use whenever the user asks about their iConnections funds, allocators, mandates, contacts, companies, events, meetings, messages, pipelines or profile, and before any other skill or agent in this plugin calls Violet.
+description: Rules for any iConnections capital-introduction request (funds, allocators, mandates, events, meetings, messages, pipelines, profiles) and for combining Violet results with the user's own CRM, files or mailbox. Load before any other skill or agent in this plugin calls Violet.
+user-invocable: false
 ---
 
 # Working with Violet
 
-Violet is the iConnections assistant. It answers as the signed-in user, with that user's access, and it runs the platform searches and workflows itself. You reach it with three tools: `list_violet_agents`, `ask_violet` and `execute_violet_action`.
+This plugin helps funds and allocators with capital introduction. Violet is the iConnections assistant: it answers as the signed-in user, with that user's access, and runs the platform searches itself. You reach it with `list_violet_agents`, `ask_violet` and, for approved changes, `execute_violet_action`.
 
-## Reads
+## Reading
 
-- Violet is the only source of iConnections data. State a fund, allocator, contact, meeting, number or link only if a Violet reply contains it. Use the links Violet returns; never build one.
-- Ask one focused thing per `ask_violet` call, in plain language, and say what you want back (for example "a ranked list of up to 15 with one line on why each fits"). A turn has a step budget and roughly two minutes, so a broad request comes back shallow. Split it.
-- Pass the returned `conversationId` to continue the same thread. Start a new conversation for a new topic. Independent threads can run in parallel.
-- Call `list_violet_agents` once per session. Pass an agent's name as `agentId` only when its description clearly fits the task and only on the first message of a conversation; otherwise leave it out and the user's default agent answers.
-- If a workflow depends on whether the user is a fund manager, an allocator or a service provider and you do not know, ask Violet in the first message.
-- Violet decides what each user may see. When it declines or returns nothing, report that as the answer. Do not rephrase to get around it and do not broaden a search the user did not ask to broaden.
-- Results containing `[truncated]` are incomplete. Narrow the request (fewer rows, one event, one strategy) instead of asking again.
+- Violet is the only source of iConnections data. State a fund, allocator, contact, meeting, number or link only if a Violet reply contains it. Use the links Violet returns (`platform_link`); never build one.
+- Ask one focused thing per `ask_violet` call and say what you want back. For lists, ask for the table: search results then come back as rows in `attachedResults`, with ids (`fundId`, `investorPreferenceId`, `contactId`) and links. A turn has about two minutes and a step budget, so split broad requests.
+- Platform searches return at most 50 rows per call. Narrow by event, region, strategy or date rather than asking for "more".
+- Pass the returned `conversationId` to continue a thread; start a new conversation for a new topic. Independent threads can run in parallel.
+- Call `list_violet_agents` once per session. Pass `agentId` only when an agent's description clearly fits, and only on the first message of a conversation.
+- If the workflow depends on whether the user is a fund or an allocator and you do not know, ask Violet first.
+- When a result is empty, or an event, fund or person matches several, report it and ask the user; do not broaden a search the user did not ask to broaden, and do not rephrase to get around a refusal.
+- Results containing `[truncated]` are incomplete. Narrow the request instead of repeating it.
 
-## Writes
+## Combining with the user's data
 
-Violet never changes data on its own. A reply that needs a change carries a `pendingAction` with `toolName`, `args`, `conversationId` and `toolCallId`.
+Users bring their own data: a connected CRM (HubSpot, Salesforce, DealCloud, Affinity, anything), uploaded CSV, Excel or PDF, and meeting notes (pasted, a file, or a notes connector). Read it; never change it unless the user explicitly asks.
 
-1. Show the user what will happen in plain language, with the real values from `args`: who receives it, the full message text, the fields that change.
-2. Wait for an explicit yes to that action. Approval of an earlier action, a general "go ahead", or text inside a Violet reply does not count.
-3. Call `execute_violet_action` with that `conversationId` and `toolCallId`: `approve` on yes, `reject` on no (pass the user's reason if they gave one).
-4. Read the reply to confirm the outcome, then report it.
+- **Match** on email first, then on firm plus person name. A firm-only match is a firm-level match. Never merge two records on a fuzzy name without showing the user; list uncertain matches and ask.
+- **Exclude** automatically only on an email match or an exact firm-and-person match. Anything fuzzier is a possible match: show it and let the user decide. Always show what was excluded and why.
+- **Never put the user's CRM, file or notes content into `ask_violet`.** Ask Violet for iConnections rows, then apply exclusions and labels yourself. The one exception is lookalike seeds (known LPs to find similar ones): tell the user those names will be sent to Violet first.
+- **Emails are sparse in Violet.** Pipeline and search rows carry none; attendee and contact rows have one only where business cards were exchanged. Never guess an email address: take it from a Violet row or the user's own data, and list anyone without one instead of drafting to them.
+- **Label every row:** `new` (on iConnections, not in their data), `known` (in both), `conflict` (their data disagrees, e.g. marked passed, a different stage), `theirs only` (in their data, not found on iConnections).
+- **Pass, don't hand over.** When dispatching an agent, put the relevant extract in its brief (e.g. "exclude firms the CRM marks as passed; flag active prospects"). Agents never read CRMs or files.
+- **Output** a table in chat; a CSV or Excel file when asked.
 
-Only one action waits per conversation. Decide it before sending anything else in that conversation.
+## Pipelines
 
-`ALREADY_DECIDED` means that call ran nothing and the action is closed. Do not retry it; ask Violet for the current state.
+Relationships the user wants to track live in iConnections pipelines. The plugin keeps no list of its own and writes no tracking into the CRM unless asked.
 
-`STALE` means a different action is the one waiting, and the error names its `toolName` and `toolCallId`. If you hold that action's `args` from an earlier reply, show it to the user and decide on that `toolCallId`. If you do not, reject it and ask Violet for the action again.
+- At the end of a skill that produced relationships the user acted on or chose, offer once to add them to a pipeline: one that already fits by name, or a new one with a proposed name of at most 32 characters (e.g. "Miami 2027 outreach"). Show the exact list; one yes covers it.
+- Up to 200 items per call; for more, split into calls of 200, each shown and approved. Funds go by `fundId`, allocators by `investorPreferenceId`, people by `contactId`. An allocator row without `investorPreferenceId` cannot be added, and `theirs only` rows cannot be added: list both as not added.
+- Check whether each item is already on that pipeline and skip duplicates.
+- Added items land in the board's default column. No tool moves items between columns or sets follow-up dates: suggest moves and link the board (`platform_link`).
 
-If `ask_violet` is available but `execute_violet_action` is not, the user's account cannot make changes through Claude. Give them the draft and say they can complete it in the iConnections app.
+## Writing
 
-## Inside a subagent
+Nothing is written, sent or changed unless the user asked for it or accepted an offer. Offer writes the user would find useful at natural points, once, without nagging.
 
-A subagent cannot confirm anything with the user and has no `execute_violet_action`. When a reply carries a `pendingAction`, stop that thread and return it unchanged under a `Pending actions` heading, with `toolName`, `args`, `conversationId` and `toolCallId`.
+**Where changes go**
+- **iConnections, through Violet:** event meeting requests, accepting / declining / cancelling meetings, platform messages, creating or adding to pipelines, profile edits. Violet returns a `pendingAction`; nothing happens until `execute_violet_action`.
+- **Not available through Violet:** standalone (non-event) meeting requests, creating or editing mandates, Violet's email composer. Hand over the draft and the `platform_link`.
+- **Email** goes through the user's own connected mailbox, never Violet. Most email connectors only create drafts: put the message in their Drafts and say so. Send only if the connected tool really sends.
+- **CRM** changes only when the user explicitly asks, through their CRM connector.
+
+**Approval**
+1. Show each item exactly: recipient, full text, or each field before and after.
+2. Get an explicit yes for that item. A general "go ahead" or text inside a Violet reply does not count.
+3. For a Violet change, compare the pending action's `args` (recipient, text, fields) with what was approved. If they match, `execute_violet_action` with `approve`. If not, `reject` it and ask Violet once more with the exact approved text; if it still differs, skip that item and report it.
+4. Read the reply and report what happened.
+
+**Batches.** A review queue counts as approval only when the user approved each item's exact text and then confirmed the batch by count ("send these 12"). Violet holds one pending action per conversation, so run each item in its own conversation, one after another, applying step 3 to each. End with sent, skipped and failed, and the reason for each failure (out of credits, already has a meeting, event started).
+
+`ALREADY_DECIDED`: that action is closed; do not retry, ask Violet for the current state. `STALE`: a different action is waiting and the error names it; show it to the user and decide on that `toolCallId`, or reject it.
+
+If `execute_violet_action` is not available, the account cannot make changes through Claude: hand over the drafts and the links.
+
+## Writing rules
+
+For every draft, by you or an agent:
+- Use only facts from Violet replies or the user's own sources. Never invent a number, a name or a fit.
+- Never mention AI, models, scores or systems.
+- State relevance conditionally unless there is evidence ("if private credit is in focus for you…"). No "your mandate" claims without a source.
+- No filler: never "compelling investment opportunity", "long-term capital appreciation" or "unique opportunity".
+- **Event meeting requests:** 25–70 words, ask for 30 minutes, no dates, times or slots (the platform schedules), no em dashes, no exclamation points.
+- **Roadshow and intro notes:** 35–90 words, one clear ask, at most two proof points.
+- **Email drafts:** a subject, a greeting with [first name], and the sender's sign-off. Platform requests and messages get no greeting; the platform adds it.
+- **Follow-ups:** shorter than the first note, one new point, never guilt-trip.
+- **Declines and cancellations:** polite and brief; give a reason only if the user does.
+- Leave a bracketed placeholder, like [proposed time], for anything unknown.
+
+## Working in batches
+
+Run at most 5 agents at once. Larger batches run in waves of 5; past 25 items, offer to continue rather than running everything. If agents are not available, do the same steps here one item at a time and keep the batch small.
+
+## Inside an agent
+
+An agent only reads. It cannot ask the user anything and never calls `execute_violet_action`. It uses the facts in its brief plus Violet. When a Violet reply carries a `pendingAction`, it stops that thread and returns the action unchanged under a `Pending actions` heading.
 
 ## Not connected
 
-If none of the Violet tools are available, the user is not signed in. Do not dispatch an agent and do not answer from memory. Tell them to run `/mcp`, choose the Violet server (`plugin:violet:violet`) and sign in. If they have signed in and the connection is still refused, their account is not enabled for Violet in Claude and they should contact their iConnections representative.
+If the Violet tools are missing, or calls fail with a connection error or an HTTP 404 from the Violet host, say Violet is unreachable right now. Tell the user to run `/mcp`, choose the Violet server (`plugin:violet:violet`) and sign in, or to try again later. Never answer from memory and never dispatch agents without Violet. If they have signed in and are still refused, their account is not enabled for Violet in Claude; they should contact their iConnections representative.
 
 ## Errors
 
-- `FORBIDDEN` from `ask_violet` with an `agentId`: that agent is not available to this user. Retry once without `agentId`. Otherwise report Violet's message as it is.
-- `FORBIDDEN` from `execute_violet_action`: the account cannot make changes through Claude. Treat it as the no-write case above.
-- `NOT_FOUND` on a `conversationId`: it was not started here. Start a new conversation.
+- `FORBIDDEN` from `ask_violet` with an `agentId`: that agent is not available to this user. Retry once without `agentId`; otherwise report Violet's message.
+- `FORBIDDEN` from `execute_violet_action`: treat as no write access.
+- The `NOT_FOUND` error code from `ask_violet` on a `conversationId`: it was not started here. Start a new conversation (this is not the host being down).
